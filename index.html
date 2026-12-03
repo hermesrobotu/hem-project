@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="mn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ХЭМ ТӨСӨЛ | Хүргэлт • Эргэх холбоо • Мэдээлэл</title>
+    
+    <!-- Google Fonts: Montserrat & Inter (Cyrillic дэмжлэгтэй) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0F172A',
+                            slate: '#1E293B',
+                            blue: '#0284C7',
+                            teal: '#0D9488',
+                            gold: '#D97706',
+                            light: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-600 selection:text-white">
+
+    <!-- Дээд цэс (Navigation Bar) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Лого болон Нэр -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-900 via-sky-900 to-teal-700 flex items-center justify-center text-white font-display font-black text-lg tracking-wider shadow-md group-hover:scale-105 transition-transform">
+                        ХЭМ
+                    </div>
+                    <div>
+                        <span class="block font-display font-extrabold text-slate-900 text-lg tracking-tight leading-none">ХЭМ ТӨСӨЛ</span>
+                        <span class="block text-[11px] font-semibold text-sky-700 tracking-widest uppercase mt-1">Хүргэлт • Эргэх холбоо • Мэдээлэл</span>
+                    </div>
+                </a>
+
+                <!-- Компьютерийн цэс (Desktop Nav) -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#representative" class="hover:text-sky-700 transition-colors">Төлөөлөгч</a>
+                    <a href="#about" class="hover:text-sky-700 transition-colors">01. Төслийн тухай</a>
+                    <a href="#phases" class="hover:text-sky-700 transition-colors">02. Үе шат</a>
+                    <a href="#timeline" class="hover:text-sky-700 transition-colors">03. Хугацаа</a>
+                    <a href="#features" class="hover:text-sky-700 transition-colors">04. Онцлог</a>
+                    <a href="#goal" class="hover:text-sky-700 transition-colors">05. Зорилго</a>
+                </nav>
+
+                <!-- Үйлдлийн товч болон Гар утасны цэс -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact-form" class="hidden sm:inline-flex items-center gap-2 bg-slate-900 hover:bg-sky-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition-all duration-200">
+                        <span>Хамтран ажиллах</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </a>
+
+                    <!-- Гар утасны цэс нээх товч -->
+                    <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Цэс нээх">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Гар утасны дэлгэгдэх цэс -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#representative" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-700">Төлөөлөгч</a>
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-700">01. Төслийн тухай</a>
+            <a href="#phases" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-700">02. Хэрэгжүүлэх үе шат</a>
+            <a href="#timeline" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-700">03. Хэрэгжүүлэх хугацаа</a>
+            <a href="#features" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-700">04. ХЭМ төслийн онцлог</a>
+            <a href="#goal" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-700">05. Бидний зорилго</a>
+            <div class="pt-2">
+                <a href="#contact-form" class="mobile-nav-link block w-full text-center bg-sky-600 text-white font-semibold px-4 py-3 rounded-xl shadow">
+                    Хамтран ажиллах хүсэлт илгээх
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Эхлэл хэсэг (Hero Section) -->
+    <section class="relative overflow-hidden bg-slate-900 text-white pt-16 pb-24 sm:pt-24 sm:pb-32">
+        <!-- Арын чимэглэл градиент болон тор -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-sky-900/40 via-slate-900 to-slate-950"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Дээд жижиг шошго -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm mb-8">
+                <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                <span class="text-xs sm:text-sm font-display font-bold tracking-widest text-sky-200 uppercase">
+                    ХҮРГЭЛТ • ЭРГЭХ ХОЛБОО • МЭДЭЭЛЭЛ
+                </span>
+            </div>
+
+            <!-- Үндсэн гарчиг -->
+            <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white mb-6">
+                ХЭМ ТӨСӨЛ
+            </h1>
+
+            <!-- Дэд тайлбар -->
+            <p class="max-w-3xl mx-auto text-lg sm:text-2xl text-slate-200 font-medium leading-relaxed mb-10">
+                Худалдаа, үйлдвэрлэл эрхлэгчдийн хамтын ажиллагаа, өрсөлдөх чадварыг дэмжих цогц төсөл
+            </p>
+
+            <!-- Үйлдлийн товчнууд -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#contact-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-400 hover:to-teal-400 text-white font-display font-bold text-base px-8 py-4 rounded-xl shadow-lg shadow-sky-950/50 transition-all duration-200">
+                    <span>Хамтран ажиллах хүсэлт илгээх</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </a>
+                <a href="#about" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base px-8 py-4 rounded-xl transition-all duration-200">
+                    <span>Төслийн дэлгэрэнгүй</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Онцлох мэдэгдэл: ТАНАЙ БАЙГУУЛЛАГАТАЙ ОЙР АЖИЛЛАХ ХЭМ-ИЙН ТӨЛӨӨЛӨГЧ -->
+    <section id="representative" class="relative -mt-12 z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200/90 overflow-hidden">
+            <div class="h-1.5 bg-gradient-to-r from-amber-500 via-sky-600 to-teal-500"></div>
+            <div class="p-6 sm:p-10 lg:p-12">
+                <div class="flex flex-col lg:flex-row items-start gap-8">
+                    <!-- Зүүн талын тэмдэглэгээний дүрс -->
+                    <div class="shrink-0">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-600 shadow-inner">
+                            <svg class="w-9 h-9 sm:w-10 sm:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Баруун талын агуулга -->
+                    <div class="flex-1 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/70 text-xs font-bold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                            Байршлын тэмдэглэгээ ба Хамтын ажиллагаа
+                        </div>
+                        <h2 class="font-display font-extrabold text-xl sm:text-2xl lg:text-3xl text-slate-900 leading-snug">
+                            ТАНАЙ БАЙГУУЛЛАГАТАЙ ОЙР АЖИЛЛАХ ХЭМ-ИЙН ТӨЛӨӨЛӨГЧ
+                        </h2>
+                        <div class="space-y-3 text-slate-600 text-base sm:text-lg leading-relaxed">
+                            <p>
+                                Энэхүү тэмдэглэгээг байршуулсан байгууллагын байршилд ХЭМ төслийн хамтын ажиллагааг хариуцсан төлөөлөгч ажиллаж байна.
+                            </p>
+                            <p>
+                                Та хүргэлтийн үйлчилгээ авах хүсэлт гаргах, хамтын ажиллагааны талаар санал солилцох, төслийн талаарх мэдээлэл авах зэргээр тухайн төлөөлөгчтэй биечлэн холбогдох боломжтой.
+                            </p>
+                            <p class="font-medium text-slate-800">
+                                Бид танай байгууллагатай ойр ажиллаж, хэрэгцээ шаардлагыг тань ойлгон, харилцан үр өгөөжтэй хамтын ажиллагааг үе шаттайгаар хөгжүүлэхийг зорьж байна.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 01. ТӨСЛИЙН ТУХАЙ -->
+    <section id="about" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center mb-14">
+            <span class="inline-block font-display font-bold text-sm tracking-widest text-sky-600 uppercase mb-2">
+                01. ТӨСЛИЙН ТУХАЙ
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-6">
+                Урт хугацааны, харилцан үр өгөөжтэй хамтын ажиллагаа
+            </h2>
+            <div class="space-y-4 text-slate-600 text-base sm:text-lg leading-relaxed text-left sm:text-center">
+                <p class="font-semibold text-slate-900 text-lg sm:text-xl">
+                    Эрхэм худалдаа, үйлдвэрлэл эрхлэгч Та бүхэнд энэ өдрийн мэнд хүргэе.
+                </p>
+                <p>
+                    Бид ХЭМ төслөөр дамжуулан худалдаа, үйлдвэрлэлийн салбарт үйл ажиллагаа эрхэлж буй байгууллага, аж ахуйн нэгжүүдтэй урт хугацааны, харилцан үр өгөөжтэй хамтын ажиллагааг бий болгохыг зорьж байна.
+                </p>
+                <p>
+                    ХЭМ нь <strong class="text-slate-900 font-semibold">Хүргэлт, Эргэх холбоо, Мэдээлэл</strong> гэсэн гурван үндсэн чиглэлд тулгуурлан бизнес эрхлэгчдийн өдөр тутмын үйл ажиллагааг дэмжих, хэрэглэгчтэй харилцах харилцааг сайжруулах, зах зээлийн мэдээллийн хүртээмжийг нэмэгдүүлэх замаар өрсөлдөх чадварыг нь үе шаттайгаар дээшлүүлэх зорилготой төсөл юм.
+                </p>
+            </div>
+        </div>
+
+        <!-- Гурван үндсэн тулгуур чиглэл (Х - Э - М) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <!-- Х - ХҮРГЭЛТ -->
+            <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 font-display font-black text-xl flex items-center justify-center mb-5">
+                    Х
+                </div>
+                <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Хүргэлт</h3>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Бизнес эрхлэгчдийн өдөр тутмын үйл ажиллагааг дэмжих найдвартай, хүртээмжтэй хүргэлтийн үйлчилгээ.
+                </p>
+            </div>
+
+            <!-- Э - ЭРГЭХ ХОЛБОО -->
+            <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 font-display font-black text-xl flex items-center justify-center mb-5">
+                    Э
+                </div>
+                <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Эргэх холбоо</h3>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Хэрэглэгчтэй харилцах харилцааг сайжруулж, сэтгэл ханамж, давтан худалдан авалтыг дэмжих шийдэл.
+                </p>
+            </div>
+
+            <!-- М - МЭДЭЭЛЭЛ -->
+            <div class="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 font-display font-black text-xl flex items-center justify-center mb-5">
+                    М
+                </div>
+                <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Мэдээлэл</h3>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Зах зээлийн мэдээллийн хүртээмжийг нэмэгдүүлж, бизнесийн шийдвэр гаргалтыг бодит судалгаагаар дэмжих.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02. ХЭРЭГЖҮҮЛЭХ ҮЕ ШАТ -->
+    <section id="phases" class="py-20 sm:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="inline-block font-display font-bold text-sm tracking-widest text-teal-600 uppercase mb-2">
+                    02. ХЭРЭГЖҮҮЛЭХ ҮЕ ШАТ
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mb-4">
+                    Үе шаттай, бодит хэрэгцээнд нийцсэн шийдэл
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                    Төсөл нь харилцагч байгууллагуудтай ойр хамтран ажиллаж, бодит хэрэгцээ, үйл ажиллагааны онцлогт нь тохирсон шийдлийг үе шаттайгаар нэвтрүүлэх зарчмаар хэрэгжинэ.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- I ҮЕ ШАТ — ХҮРГЭЛТ -->
+                <div class="relative flex flex-col bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:border-sky-400 transition-all duration-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3.5 py-1.5 rounded-lg bg-sky-600 text-white font-display font-bold text-xs tracking-wider uppercase">
+                            I ҮЕ ШАТ
+                        </span>
+                        <div class="w-10 h-10 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-slate-900 mb-4">
+                        I ҮЕ ШАТ — ХҮРГЭЛТ
+                    </h3>
+                    <div class="space-y-4 text-slate-600 text-base leading-relaxed flex-1">
+                        <p>
+                            Хүргэлтийн үйлчилгээгээр дамжуулан харилцагч байгууллагуудтай хамтын ажиллагаагаа эхлүүлж, өдөр тутмын үйл ажиллагаанд нь бодит дэмжлэг үзүүлнэ.
+                        </p>
+                        <p>
+                            Энэ үе шатанд үйлчилгээний найдвартай байдал, хүртээмж, харилцагч байгууллагуудтай тогтвортой хамтран ажиллах суурийг бүрдүүлнэ.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- II ҮЕ ШАТ — ЭРГЭХ ХОЛБОО -->
+                <div class="relative flex flex-col bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:border-teal-400 transition-all duration-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3.5 py-1.5 rounded-lg bg-teal-600 text-white font-display font-bold text-xs tracking-wider uppercase">
+                            II ҮЕ ШАТ
+                        </span>
+                        <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-slate-900 mb-4">
+                        II ҮЕ ШАТ — ЭРГЭХ ХОЛБОО
+                    </h3>
+                    <div class="space-y-4 text-slate-600 text-base leading-relaxed flex-1">
+                        <p>
+                            Эцсийн хэрэглэгчтэй харилцах харилцааг сайжруулах, хэрэглэгчийн санал хүсэлт, худалдан авалтын мэдээлэлд тулгуурлан бизнесийн үйл ажиллагааг дэмжих шийдлүүдийг нэвтрүүлнэ.
+                        </p>
+                        <p>
+                            Ингэснээр байгууллагууд хэрэглэгчээ илүү сайн ойлгож, хэрэглэгчийн сэтгэл ханамж, үнэнч байдал болон давтан худалдан авалтыг дэмжих боломж бүрдэнэ.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- III ҮЕ ШАТ — МЭДЭЭЛЭЛ -->
+                <div class="relative flex flex-col bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:border-indigo-400 transition-all duration-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white font-display font-bold text-xs tracking-wider uppercase">
+                            III ҮЕ ШАТ
+                        </span>
+                        <div class="w-10 h-10 rounded-full bg-slate-200 text-slate-800 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-extrabold text-xl text-slate-900 mb-4">
+                        III ҮЕ ШАТ — МЭДЭЭЛЭЛ
+                    </h3>
+                    <div class="space-y-4 text-slate-600 text-base leading-relaxed flex-1">
+                        <p>
+                            Дотоодын болон олон улсын зах зээлийн мэдээ, судалгаа, мэдээллийг харилцагч байгууллагуудад хүргэнэ.
+                        </p>
+                        <p>
+                            Ингэснээр бизнесийн шийдвэр гаргалтыг мэдээллээр дэмжих, зах зээлийн өөрчлөлт, шинэ боломжийг цаг тухайд нь таньж мэдэх, өрсөлдөх чадвараа нэмэгдүүлэхэд хувь нэмэр оруулна.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03. ХЭРЭГЖҮҮЛЭХ ХУГАЦАА -->
+    <section id="timeline" class="py-20 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="inline-block font-display font-bold text-sm tracking-widest text-sky-600 uppercase mb-2">
+                03. ХЭРЭГЖҮҮЛЭХ ХУГАЦАА
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+                Төслийн хэрэгжилтийн цаглабар
+            </h2>
+        </div>
+
+        <!-- Цаг хугацааны шугам (Timeline) -->
+        <div class="relative border-l-2 border-sky-200 ml-4 sm:ml-8 space-y-10">
+            <!-- Хугацаа 1 -->
+            <div class="relative pl-8 sm:pl-12">
+                <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-sky-600 ring-4 ring-sky-100"></span>
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-sky-50 text-sky-800 font-display font-bold text-sm mb-4">
+                        <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>2026 оны 12 дугаар сар – 2027 оны 3 дугаар сар</span>
+                    </div>
+                    <ul class="space-y-3 text-slate-700 text-base sm:text-lg">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-sky-600 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>I үе шатны хүргэлтийн үйлчилгээний эхлэл, хамтын ажиллагааны суурийг бүрдүүлэх.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-sky-600 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>II үе шатны шийдэл, үйл ажиллагааны бэлтгэл хангах.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Хугацаа 2 -->
+            <div class="relative pl-8 sm:pl-12">
+                <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-teal-600 ring-4 ring-teal-100"></span>
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-teal-50 text-teal-800 font-display font-bold text-sm mb-4">
+                        <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>2027 оны 4 дүгээр сар – 6 дугаар сар</span>
+                    </div>
+                    <ul class="space-y-3 text-slate-700 text-base sm:text-lg">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-teal-600 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>II үе шатны эргэх холбооны шийдлүүдийг нэвтрүүлэх.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Хугацаа 3 -->
+            <div class="relative pl-8 sm:pl-12">
+                <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-slate-900 ring-4 ring-slate-200"></span>
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-100 text-slate-900 font-display font-bold text-sm mb-4">
+                        <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>2027 оны 7 дугаар сараас</span>
+                    </div>
+                    <ul class="space-y-3 text-slate-700 text-base sm:text-lg">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-slate-800 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span>III үе шатны мэдээллийн үйлчилгээг танилцуулж, хэрэгжүүлж эхлэх.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04. ХЭМ ТӨСЛИЙН ОНЦЛОГ -->
+    <section id="features" class="py-20 sm:py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="inline-block font-display font-bold text-sm tracking-widest text-teal-400 uppercase mb-2">
+                    04. ХЭМ ТӨСЛИЙН ОНЦЛОГ
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-5">
+                    Бидний баримтлах үндсэн зарчим
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-3">
+                    ХЭМ төсөл нь зөвхөн нэг төрлийн үйлчилгээ үзүүлэх бус, харилцагч байгууллагуудтай урт хугацаанд хамтран ажиллаж, бизнесийн үйл ажиллагаанд нь хэрэгцээтэй шийдэл, технологийг үе шаттайгаар нэвтрүүлэхэд чиглэнэ.
+                </p>
+                <p class="text-sky-300 font-semibold text-base sm:text-lg">
+                    Бид үйл ажиллагаандаа дараах зарчмыг баримтална.
+                </p>
+            </div>
+
+            <!-- 5 Зарчмын карт -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. ХАМТЫН АЖИЛЛАГАА -->
+                <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-7 hover:border-sky-500/50 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2.5 tracking-wide">
+                        ХАМТЫН АЖИЛЛАГАА
+                    </h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Харилцагч байгууллагуудын бодит хэрэгцээ, үйл ажиллагааны онцлогт тулгуурлан хамтран ажиллах.
+                    </p>
+                </div>
+
+                <!-- 2. ҮЕ ШАТТАЙ ХӨГЖИЛ -->
+                <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-7 hover:border-teal-500/50 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2.5 tracking-wide">
+                        ҮЕ ШАТТАЙ ХӨГЖИЛ
+                    </h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Үйлчилгээ, шийдлүүдийг бодит үр дүн, хуримтлуулсан туршлагад үндэслэн үе шаттайгаар өргөжүүлэх.
+                    </p>
+                </div>
+
+                <!-- 3. УХААЛАГ ШИЙДЭЛ -->
+                <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-7 hover:border-sky-500/50 transition-colors">
+                    <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2.5 tracking-wide">
+                        УХААЛАГ ШИЙДЭЛ
+                    </h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Орчин үеийн технологи, дижитал боломжийг бизнесийн үйл ажиллагаанд нэвтрүүлэх.
+                    </p>
+                </div>
+
+                <!-- 4. МЭДЭЭЛЛИЙН ХҮРТЭЭМЖ -->
+                <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-7 hover:border-teal-500/50 transition-colors lg:col-span-1">
+                    <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2.5 tracking-wide">
+                        МЭДЭЭЛЛИЙН ХҮРТЭЭМЖ
+                    </h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Зах зээлийн мэдээ, судалгаа, шинэ боломжийн талаарх мэдээллийг харилцагчдад хүргэх.
+                    </p>
+                </div>
+
+                <!-- 5. УРТ ХУГАЦААНЫ ҮНЭ ЦЭН -->
+                <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-7 hover:border-amber-500/50 transition-colors md:col-span-2 lg:col-span-2">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2.5 tracking-wide">
+                        УРТ ХУГАЦААНЫ ҮНЭ ЦЭН
+                    </h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Харилцан итгэлцэл, тогтвортой хамтын ажиллагаанд суурилсан бизнесийн түншлэлийг хөгжүүлэх.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05. БИДНИЙ ЗОРИЛГО -->
+    <section id="goal" class="py-20 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-3xl bg-gradient-to-br from-sky-700 via-sky-800 to-slate-900 p-8 sm:p-14 text-white shadow-xl overflow-hidden">
+            <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+                <svg class="w-72 h-72" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+
+            <div class="relative max-w-4xl">
+                <span class="inline-block font-display font-bold text-sm tracking-widest text-teal-300 uppercase mb-3">
+                    05. БИДНИЙ ЗОРИЛГО
+                </span>
+                <p class="font-display font-bold text-xl sm:text-3xl leading-relaxed text-white">
+                    Худалдаа, үйлдвэрлэл эрхлэгчдэд хүргэлтээс эхэлсэн хамтын ажиллагаагаар дамжуулан хэрэглэгчтэйгээ илүү ойр холбогдох, мэдээлэлд тулгуурлан хөгжих, шинэ боломжийг нээх нөхцөлийг бүрдүүлэх.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- УРИАЛГА БА ХАМТРАН АЖИЛЛАХ ХҮСЭЛТИЙН МАЯГТ -->
+    <section id="contact-form" class="py-16 sm:py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Зүүн тал: Төгсгөлийн уриалга -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 font-display font-extrabold text-sm">
+                        ХЭМ
+                    </div>
+
+                    <h2 class="font-display font-black text-2xl sm:text-4xl text-slate-900 leading-tight">
+                        ХҮРГЭЛТЭЭР ХОЛБОГДОЖ. ЭРГЭХ ХОЛБООГООР ХӨГЖИЖ. МЭДЭЭЛЛЭЭР ӨРСӨЛДӨХ ЧАДВАРАА НЭМЭГДҮҮЛЬЕ.
+                    </h2>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border-l-4 border-teal-500">
+                        <p class="font-display font-bold text-lg text-slate-900">
+                            Хамтын ажиллагаанд нээлттэй. Хөгжилд чиглэсэн.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+                        <p>
+                            Худалдаа, үйлдвэрлэл эрхлэгч байгууллага, аж ахуйн нэгжүүдийг ХЭМ төсөлд хамтран ажиллахыг урьж байна.
+                        </p>
+                        <p class="font-medium text-slate-800">
+                            Бидэнтэй хамтран ажиллах хүсэлт, санал, асуултаа энэ хуудсаар дамжуулан ирүүлнэ үү.
+                        </p>
+                    </div>
+
+    </script>
+</body>
+</html>
